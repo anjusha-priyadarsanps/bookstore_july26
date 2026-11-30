@@ -1,0 +1,275 @@
+Backend
+------------------------------
+-Backend of a web application is the server-side pat of application that users do not directly see. It handle logic, database operations, authentication, APIs , and communication between front-end and Database.
+-main responibilities  of Backend
+    -Server logic 
+    -Database Management
+    -authentication & security
+    -APIs 
+    -Business logic 
+-popular backend technologies: javascript(node.js),python,PHP,java,c#
+    -Framework:express.js, nextJS,Django,Larvel, Spring Boot..
+    -Databases uses with backend:MongoDB,Mysql,postgresql,SQLite,FireBase... 
+
+Database
+---------
+-A database is an organized collection pf data stored  electronically so it can easily accessed , managed and updated
+-2 types of database 
+    -Relational database(sql based)
+    -NoSql database 
+- SQL:Structured Query Language -used to interact with relational DB 
+    -here data stored as table
+    -Row(record): one entry in table indicate one item stored in table
+    -column(Field):Attribute of data stoed in table
+
+MongoDB 
+--------
+-MongoDB is NoSQL , document-oriented db, that store data in JSON like format(BSON) instead of table.
+-features
+    -schema-less (flexible structure)
+    -sclabale 
+    -Designed for moder app 
+-key features 
+    -Database:A container for collections.
+    -collection: Equalent to table in SQL
+    -document:a single record (JSON-like object)
+    -BSON : binary version of JSON used internally.
+    -_id Field: Every document has  unique key-value
+
+-CRUD operations
+    -Read:To get documents from collection 
+        -find():used to get all documents,to querying from  collection: find({condition}),condition should be in object.
+        -findOne(condition):used to get single document.
+    -Create: to insert document into the collection 
+        -insertOne(document): used to insert one document into collection, document can be an object 
+        -insertMany([document1, document2...]):used to insert multiple document at a time.
+    -Update: to edit documemt from a collection 
+        -updateOne({field:Update-query:value}):used to update single document
+        -updateMany():used to update multiple documemt
+    -Delete: to remove documemt from a collection 
+        -deleteOne():used to delete single document
+        -deleteMany():used to delete multiple documemt
+
+
+-Query Operators
+    -Comparison :
+     syntax- {field:{Comparison-query:value}}
+     ex:- $gt,$gte,$lt,$lte,$eq,$ne,$in
+    -Logical  Operator :
+    syntax:{logical-query:[{field1:value1},{field2:value2}]}
+    ex:$and,$or,$not
+    -Evaluation 
+    -syntax: {field:{evalution-query:value}}
+    $regex,$text ,$options 
+    -Additional operations:count(),limit(),sort({fieldname:1 or -1})
+    -update query:
+        -Field: $set,$inc,$unset,$rename,$currentSate 
+        -Array: $pop,$push
+
+    -MongoDB indexing: used to make data searching faster in MongoDB.
+        -why use indexing: faster find() queries, sorting, Improves search by fields, better performance for large data
+        -syntax: db.collection_name.createIndex({fieldname:1}) 
+    -Aggregation:used to process and transform data inside db,  it is used for repots, analytics, iltering, grouping, sorting 
+        -syntax: db.collection.aggregate([ {stage1},{stage2}])
+        -mongoDB uses pipeline stages. $match,$group,$sort,$project,$limit,$skip,$lookup
+        -$lookup: to join collection 
+            -syntax: db.collection_name.aggregate([
+                {
+                    $lookup:{
+                        from:<Collection to be joined>,
+                        localFields:<field from collection in which aggregate() called>,
+                        forignField:<field from collection mentioned in 'from'>,
+                        as:key name that hold the result
+                    }
+                }
+            ])
+
+-NODE JS
+------------------------
+1.Node js core = Runtime + Event loop +Async + Modules + Server + APIS  
+2.Fatures 
+    -Fast performance : it uses v8 engine 
+    -Asynchronous and Non-Blocking 
+    -single Threaded with Even loop
+    -scalable 
+    -Huge Package Ecosystem 
+    -cross platform 
+    -Real Time Communication:often used with Socket.IO 
+    -Easy API Development 
+    -Open Source 
+    -JSON friendly
+    -Streaming Support 
+3.Core concepts in node.js
+    -Runtime Environment:it allows js to run outside the browser
+    -Event loop:Node.js used event loop to handle multiple request effieciently.
+    -Non-blocking I/O: node.js does not wait for one task to finish before starting another.
+    -modules:Node.js code is organized using modules.
+        -Built-in modules:http,fs,path,os
+        -CommonJS(require()/module.exports): used to import and export files 
+        -HTTP ServerL create server using http 
+        -Asynchronous Programming: callback, promise 
+        -File System: read/write file using fs 
+        -Streams:used to handle large file effieciently 
+        -Buffer: Temporary memory storage for binary data.
+        -NPM(Node Package Manager): it i a tool to install and magae packages.
+        -Global objects: node.js global objects containing buit-in variables/functions. it can used in node app without eporting/importing .
+        -process: its a node.js global object which provides information and control over the current running node,js app. 
+            -Environmental variable: are secret data or configuartion of an application , to hold env variables we have to access .env files, it can be accessed via process.env.variable_name in node app. To load .env file content into process.env using dotenv package
+4-Authentication and Authorization
+    -Authentication is the process of verifying the identity of a user.
+    -Authorization means checking what permissions a user has after login. Performed using(JSON WEB TOKEN)
+5-Middleware: Function that runs  between the request and response cycle.
+    -Middleware Function can
+        -Passes control to the next Middleware/Function 
+        -sends a reponse directly 
+        -Handles error
+    -Types of Middleware 
+        -application specific: a middleware active in entire app .
+        -Route specific : a middleware
+         only ative at certain route 
+    -To create middleware : create a Function with minimum  arguments(req,res,next)
+
+
+EXPRESS.js
+-----------------------
+1.express.js is a fast, minimal and flexible web framework for node.js
+2.it uses : web servers , REST APIs , Backend application, mearn stack backends
+3.use express.js: Easy routing ,Middleware , REST API creation,fast Development, work with mongoDB, large Ecosystem.
+
+CORS 
+----------
+1. It is a browser security feature that controls whether a frontend from one origin can access resources from another origin.
+2. Origin= Protocol+Domain+port
+3. if frontend and backend have different origin, browser may block request. 
+4. to enable cors 
+    -install cors package: npm i cors
+    -use cors in app
+
+JSON WEB TOKEN
+-----------------
+1. JWT (Json Web Token) is a secre way  to authenticate users and share user data between client and server
+2.What is jWT :when user logs in successfully:
+    -server creates a token using jWT
+    -sends token to client
+    -client store token 
+    -clients sends token with future request 
+3.JWT Structure:it has 3 parts - Header.Payload.Signature 
+    -Header : Algorithm + token types
+    -Payload: user data can be stored for future use 
+    -Signature : used to verify token is valid 
+4. install json webtoken using : npm instal jsonwebtoken
+5. create token : use sign method 
+6. verify token : use verify method
+
+MULTER
+-------------
+1. Multer is a node.js middleware for handling multipart/form-data
+2. to use multer: installatiom-npm i multer
+3. usage of multer 
+    -Multer adds a body object and file or files object to the request object
+    -The body object contains the values of the text fields of the form.
+    -The file or files object contains the files uploaded via the form.
+    -Define Storage for uploaded files
+    -It can apply filetering as well
+
+
+STEPS TO CREATE SERVER USING EXPRESS 
+-----------------------------------
+1. create a folder to hold all files of project
+2. create project configuartion file using 'npm init -y'
+3. update package.json file script by adding start as "node index.js", where index.js is the main entry file of project.
+4.install packages: express,cors,dotenv
+    -npm i express
+    -npm i cors 
+    -npm i dotenv
+5. create .env filw to hold project secret / configuartion data 
+6.create .gitignore file to add files / folder to  avoid white adding to git 
+7.create index.js file where we define express server
+    -import all packages 
+    -create server using express package
+    -enable cors in server
+    -set up port forserver app
+    -start server to listen client request to that port 
+8.To run the server : use command, node index.js   
+
+MVC Architecture in Express.js
+----------------------------------------
+-MVC stands for Model – View – Controller. It is a software design pattern used to organize an Express.js application into separate files based on their responsibilities.
+
+-Instead of writing all the code in a single file like server.js, we divide it into different folders. This makes the application easier to understand, maintain, and update.
+
+1. MVC architecture diagram
+
+-Client / Browser:Sends an HTTP request
+
+-Routes:Decides which controller handles the request
+
+-Controller:Handles request logic and coordinates the work
+
+-Model:Database operations
+
+-View / Response:HTML or JSON
+
+
+
+The controller coordinates the model and the response returned to the client.
+
+In a typical MERN application, React handles the frontend UI, while Express handles the backend API. The Express backend commonly uses Routes, Controllers, and Models. It may not have a separate View folder because it returns JSON data to React.
+2. Responsibilities of each part
+
+Routes — routes/
+
+Defines API endpoints and connects them to controller functions.
+
+Example: GET /api/books calls getBooks().
+
+
+
+
+Controller — controllers/
+
+Receives the request, performs application-level logic, calls the model when needed, and sends the response.
+
+Example: Get all books and return them as JSON.
+
+
+
+
+Model — models/
+
+Defines the data structure and handles database-related operations. With MongoDB and Mongoose, a model is created from a schema.
+
+Example: Define the Book schema and retrieve books from MongoDB.
+
+
+
+
+View — views/ (optional)
+
+Displays the user interface, commonly using template engines such as EJS. In a MERN application, React usually provides this view separately.
+
+
+
+3. Folder structure in Express.js
+Suppose we are developing a Book Management application using Express.js and MongoDB.
+book-app/
+
+server.js
+
+— Entry point
+
+routes/
+
+    bookRoutes.js
+
+controllers/
+
+    bookController.js
+
+models/
+
+    bookModel.js
+
+config/
+
+    db.js
